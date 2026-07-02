@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-gloss: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-ink text-bone font-sans antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgba(201, 182, 140, 0.28);
+    color: #fff;
+  }
+  /* Visible keyboard focus — quality floor */
+  :focus-visible {
+    outline: 1px solid rgba(201, 182, 140, 0.8);
+    outline-offset: 3px;
+  }
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b0c0e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #23262d;
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .edge {
+    @apply mx-auto w-full max-w-edge px-6 md:px-10;
+  }
+
+  /* Section eyebrow label */
+  .eyebrow {
+    @apply font-sans text-[0.7rem] uppercase tracking-label text-sand;
+  }
+
+  /* Sheen overlay — the rake streak without painting a background,
+     so it can sit on top of real photographs. */
+  .sheen {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .sheen::before {
+    content: "";
+    position: absolute;
+    inset: -40% -20%;
+    background: linear-gradient(
+      100deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 60%
+    );
+    filter: blur(6px);
+    transform: translateX(-130%) skewX(-14deg);
+  }
+  .group:hover .sheen::before {
+    animation: rake 1100ms var(--ease-gloss) 1;
+  }
+
+  /* Accent word inside a display headline — replaces the old serif italic */
+  .accent {
+    color: #c9b68c;
+    text-shadow: 0 0 42px rgba(201, 182, 140, 0.4);
+  }
+  /* Outlined display word — couture emphasis */
+  .accent-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(236, 232, 223, 0.55);
+  }
+
+  /* Hairline divider */
+  .hairline {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(236, 232, 223, 0.16) 12%,
+      rgba(236, 232, 223, 0.16) 88%,
+      transparent
+    );
+  }
+
+  /*
+   * Gloss surface — the brand's core material.
+   * A deep, faux-curved automotive panel rendered entirely in CSS.
+   * A specular "rake light" streak travels across it on a slow loop,
+   * mimicking how detailers inspect paint under a moving light.
+   */
+  .gloss {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(120% 90% at 28% 8%, rgba(255, 255, 255, 0.10), transparent 42%),
+      radial-gradient(140% 120% at 80% 110%, rgba(255, 255, 255, 0.05), transparent 50%),
+      linear-gradient(160deg, #1c2026 0%, #0e1014 46%, #060709 100%);
+  }
+  .gloss::before {
+    content: "";
+    position: absolute;
+    inset: -40% -20%;
+    background: linear-gradient(
+      100deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.16) 49%,
+      rgba(255, 255, 255, 0.34) 50%,
+      rgba(255, 255, 255, 0.16) 51%,
+      transparent 62%
+    );
+    filter: blur(6px);
+    transform: translateX(-130%) skewX(-14deg);
+    animation: rake 9s var(--ease-gloss) infinite;
+    z-index: 2;
+    pointer-events: none;
+  }
+  /* Calm variant for dense grids: no perpetual shimmer, sweeps once on hover */
+  .gloss--still::before {
+    animation: none;
+    opacity: 0.85;
+  }
+  .group:hover .gloss--still::before {
+    animation: rake 1100ms var(--ease-gloss) 1;
+  }
+  /* subtle floor reflection at the base of every panel */
+  .gloss::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 35%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Swirled / hazy paint — the "before" state of correction */
+  .gloss--hazy {
+    background:
+      repeating-conic-gradient(
+        from 0deg at 38% 32%,
+        rgba(255, 255, 255, 0.05) 0deg 6deg,
+        transparent 6deg 14deg
+      ),
+      repeating-conic-gradient(
+        from 0deg at 72% 70%,
+        rgba(255, 255, 255, 0.04) 0deg 5deg,
+        transparent 5deg 13deg
+      ),
+      linear-gradient(160deg, #22262c 0%, #15181d 50%, #0c0e11 100%);
+  }
+  .gloss--hazy::before {
+    opacity: 0.25;
+    filter: blur(14px);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-bone px-7 py-3.5
+      font-sans text-sm font-medium tracking-tight text-ink transition-transform duration-500;
+    transition-timing-function: var(--ease-gloss);
+  }
+  .btn-primary:hover {
+    @apply -translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-hair px-7 py-3.5
+      font-sans text-sm font-medium tracking-tight text-bone transition-colors duration-500;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(201, 182, 140, 0.55);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* cinematic film grain overlay */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .vignette {
+    box-shadow: inset 0 0 220px 60px rgba(0, 0, 0, 0.75);
+  }
+}
+
+/* Respect reduced motion across the whole experience */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
